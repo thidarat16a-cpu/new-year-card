@@ -1,487 +1,352 @@
 <!DOCTYPE html>
 <html lang="th">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Happy New Year</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Gloria+Hallelujah&family=Itim&display=swap" rel="stylesheet" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>สุขสันต์วันปีใหม่ 2570</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Mali:wght@400;600;700&family=Noto+Sans+Thai:wght@400;600;700&display=swap" rel="stylesheet">
   <style>
-    * { box-sizing: border-box; }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
     body {
       margin: 0;
       min-height: 100vh;
-      display: grid;
-      place-items: center;
-      background: #1b171c;
-      font-family: 'Itim', 'Gloria Hallelujah', system-ui, -apple-system, sans-serif;
-      overflow-x: hidden;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, #fffdf5 0%, #fff4cc 100%);
+      font-family: 'Noto Sans Thai', 'Mali', sans-serif;
+      overflow: hidden;
+      padding: 16px;
     }
 
-    .wrap {
-      width: min(94vw, 440px);
+    /* ปุ่มสลับภาษา ไทย/EN */
+    .lang-switch {
+      position: fixed;
+      top: 16px;
+      right: 16px;
+      z-index: 100;
+      display: flex;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.85);
+      padding: 5px;
+      border-radius: 999px;
+      box-shadow: 0 4px 12px rgba(180, 140, 40, 0.15);
+    }
+    .lang-btn {
+      border: none;
+      background: transparent;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-weight: 600;
+      font-size: 13px;
+      color: #8a6d20;
+      cursor: pointer;
+      transition: all 0.25s;
+    }
+    .lang-btn.active {
+      background: #f5c84c;
+      color: #4a3708;
+      box-shadow: 0 2px 6px rgba(200, 150, 20, 0.3);
+    }
+
+    /* คอนเทนเนอร์ซองจดหมาย */
+    .envelope-wrap {
       position: relative;
+      width: min(92vw, 380px);
+      height: 250px;
+      cursor: pointer;
+      perspective: 1000px;
+      margin-top: 40px;
+    }
+
+    /* ตัวซองสีเหลืองขาว */
+    .envelope-back {
+      position: absolute;
+      inset: 0;
+      background: #fff9e6;
+      border: 2px solid #f0d78c;
+      border-radius: 14px;
+      box-shadow: 0 18px 40px rgba(160, 120, 20, 0.18);
+      z-index: 1;
+    }
+
+    /* แผ่นจดหมายด้านใน */
+    .letter {
+      position: absolute;
+      left: 5%;
+      right: 5%;
+      bottom: 8px;
+      height: 92%;
+      background: #ffffff url('paper.png') center/cover no-repeat;
+      border-radius: 12px;
+      padding: 26px 22px 20px;
+      box-shadow: 0 8px 24px rgba(120, 90, 20, 0.15);
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      text-align: center;
+      transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.5s;
+      border: 1px solid #f5e6b3;
+    }
+    .envelope-wrap.open .letter {
+      transform: translateY(-135px) scale(1.04);
+      height: auto;
+      min-height: 280px;
       z-index: 10;
     }
 
-    .top-bar {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      margin-bottom: 12px;
+    .letter h1 {
+      margin: 0 0 12px;
+      font-size: 22px;
+      color: #a67c00;
+      font-family: 'Mali', 'Noto Sans Thai', sans-serif;
     }
-    .pill-group {
-      display: flex;
-      gap: 6px;
+    .letter p {
+      margin: 0 0 10px;
+      font-size: 15px;
+      line-height: 1.7;
+      color: #4a3f28;
     }
-    .top-bar button {
-      border: 1px solid rgba(255,255,255,.3);
-      background: rgba(255,255,255,.12);
-      color: #fff;
-      padding: 6px 12px;
-      border-radius: 999px;
-      cursor: pointer;
-      font-size: 12.5px;
-      font-family: inherit;
-    }
-    .top-bar button.active {
-      background: #f2c14e;
-      color: #201814;
-      border-color: #f2c14e;
+    .letter .sign {
+      margin-top: 14px;
       font-weight: 700;
-    }
-
-    .stage {
-      position: relative;
-      width: 100%;
-      height: 425px;
-      cursor: pointer;
-      perspective: 900px;
-    }
-
-    .envelope-back {
-      position: absolute;
-      inset: 115px 0 0;
-      background: #8f1d24;
-      border-radius: 14px;
-      box-shadow: 0 18px 40px rgba(0,0,0,.45);
-    }
-
-    /* แผ่นจดหมายแผ่นเดียว ใช้ทั้งตอนเด้งขึ้นและตอนเลื่อนลงมาทับซอง */
-    .letter-sheet {
-      position: absolute;
-      left: 2%;
-      right: 2%;
-      bottom: 14px;
-      min-height: 305px;
-      border-radius: 14px;
-      background: url('paper.png') center / 100% 100% no-repeat, #f6d33b;
-      box-shadow: 0 12px 28px rgba(0,0,0,.28);
-      font-family: 'Gloria Hallelujah', 'Itim', cursive, sans-serif;
-      transform: translateY(45px);
-      opacity: 0;
-      z-index: 2;
-    }
-    .stage.open .letter-sheet {
-      opacity: 1;
-      animation: slowPopAndSettle 3.9s cubic-bezier(.22,1,.36,1) forwards;
-    }
-    @keyframes slowPopAndSettle {
-      0% {
-        transform: translateY(45px);
-        z-index: 2;
-      }
-      45% {
-        transform: translateY(-145px);
-        z-index: 2;
-      }
-      62% {
-        transform: translateY(-145px);
-        z-index: 6;
-      }
-      100% {
-        transform: translateY(14px);
-        z-index: 6;
-      }
-    }
-
-    .letter-inner {
-      min-height: 305px;
-      padding: 34px 32px 24px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 10px;
-      position: relative;
-    }
-
-    .letter-heading {
-      margin: 0 0 6px;
       font-size: 16px;
-      font-weight: 700;
-      color: #2b2b2b;
-      border-bottom: 2px wavy #444;
-      padding-bottom: 4px;
-      display: inline-block;
+      color: #b58900;
     }
 
-    .letter-body {
-      margin: 0;
-      font-size: 13px;
-      line-height: 1.55;
-      color: #222;
-      white-space: pre-line;
-    }
-
-    .letter-footer {
-      display: flex;
-      align-items: flex-end;
-      justify-content: space-between;
-      gap: 12px;
-      margin-top: 8px;
-    }
-
-    .letter-sign {
-      margin: 0;
-      font-size: 13px;
-      font-weight: 700;
-      color: #222;
-    }
-
-    /* รูปตัวเองหัวเด้งไปมาน่ารัก ๆ */
-    .bobble-avatar {
-      width: 74px;
-      height: 74px;
-      object-fit: contain;
-      flex: 0 0 auto;
-      transform-origin: 50% 85%;
-      animation: cuteHeadBob 1.45s ease-in-out infinite;
-      filter: drop-shadow(0 6px 10px rgba(0,0,0,.18));
-    }
-
-    @keyframes cuteHeadBob {
-      0%, 100% {
-        transform: translateY(0) rotate(-6deg) scale(1, 1);
-      }
-      25% {
-        transform: translateY(-9px) rotate(7deg) scale(0.98, 1.04);
-      }
-      50% {
-        transform: translateY(2px) rotate(-4deg) scale(1.04, 0.96);
-      }
-      75% {
-        transform: translateY(-8px) rotate(6deg) scale(0.99, 1.03);
-      }
-    }
-
+    /* ฝาหน้าซอง */
     .envelope-front {
       position: absolute;
-      inset: 115px 0 0;
-      background: #f5efe3;
-      border-radius: 14px;
+      inset: 0;
       z-index: 3;
+      pointer-events: none;
+      border-radius: 14px;
       overflow: hidden;
-      transition: opacity 0.6s ease 0.55s;
     }
+    .envelope-front::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(155deg, #ffffff 0%, #fff6d1 100%);
+      clip-path: polygon(0 0, 50% 54%, 100% 0, 100% 100%, 0 100%);
+      border-top: 2px solid #f2da8d;
+    }
+
+    /* ฝาพับด้านบน */
     .envelope-flap {
       position: absolute;
-      top: 115px;
+      top: 0;
       left: 0;
-      right: 0;
-      height: 140px;
-      background: #a6242c;
-      clip-path: polygon(0 0, 50% 100%, 100% 0);
-      transform-origin: top center;
-      transition: transform 1.05s cubic-bezier(.22,1,.36,1);
-      z-index: 4;
-    }
-    .stage.open .envelope-flap {
-      transform: rotateX(180deg);
-      z-index: 1;
-    }
-    .stage.open .envelope-front {
-      opacity: 0;
-      pointer-events: none;
-    }
-
-    .seal-btn {
-      position: absolute;
-      left: 50%;
-      top: 205px;
-      transform: translate(-50%, -50%);
-      width: 96px;
-      height: 96px;
-      border-radius: 50%;
-      border: 4px solid #b52a32;
-      background: #fff;
-      padding: 0;
-      overflow: hidden;
-      cursor: pointer;
-      z-index: 6;
-      box-shadow: 0 8px 20px rgba(0,0,0,.28);
-      transition: transform 0.45s ease, opacity 0.45s ease;
-    }
-    .seal-btn img {
       width: 100%;
       height: 100%;
-      object-fit: cover;
-    }
-    .stage.open .seal-btn {
-      opacity: 0;
-      transform: translate(-50%, -50%) scale(0.5);
+      z-index: 4;
+      transform-origin: top center;
+      transition: transform 0.6s ease;
       pointer-events: none;
     }
+    .envelope-flap::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, #ffea9f 0%, #fff8df 100%);
+      clip-path: polygon(0 0, 100% 0, 50% 56%);
+      filter: drop-shadow(0 4px 6px rgba(160, 120, 20, 0.12));
+    }
+    .envelope-wrap.open .envelope-flap {
+      transform: rotateX(180deg);
+      z-index: 0;
+    }
 
-    canvas#fx {
+    /* ตราประทับ seal.png ตามรูปร่างจริง ไม่เอาวงกลม */
+    .seal {
+      position: absolute;
+      top: 52%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 96px;
+      height: auto;
+      max-height: 96px;
+      object-fit: contain;
+      z-index: 6;
+      filter: drop-shadow(0 6px 10px rgba(120, 90, 20, 0.28));
+      transition: transform 0.3s, opacity 0.3s;
+    }
+    .envelope-wrap:hover .seal {
+      transform: translate(-50%, -50%) scale(1.06);
+    }
+    .envelope-wrap.open .seal {
+      opacity: 0;
+      pointer-events: none;
+      transform: translate(-50%, -50%) scale(0.5);
+    }
+
+    .hint {
+      margin-top: 22px;
+      font-size: 14px;
+      color: #9e7b1c;
+      font-weight: 600;
+      animation: pulse 1.8s infinite;
+    }
+    .envelope-wrap.open ~ .hint {
+      opacity: 0;
+    }
+
+    /* รูป me.png มุมล่างซ้าย ขนาดใหญ่ขึ้น เด้งดุ๊กดิ๊ก */
+    .me-sticker {
+      position: fixed;
+      bottom: 8px;
+      left: 8px;
+      width: clamp(125px, 28vw, 175px);
+      height: auto;
+      z-index: 50;
+      pointer-events: none;
+      transform-origin: bottom center;
+      filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.16));
+      animation: bobble 1.6s ease-in-out infinite;
+    }
+
+    /* พลุกระดาษ popper.png */
+    .popper {
+      position: fixed;
+      bottom: 12px;
+      right: 12px;
+      width: 82px;
+      z-index: 45;
+      pointer-events: none;
+      opacity: 0;
+      transform: scale(0.5) rotate(-15deg);
+      transition: all 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .popper.show {
+      opacity: 1;
+      transform: scale(1) rotate(0deg);
+    }
+
+    canvas#confetti {
       position: fixed;
       inset: 0;
       pointer-events: none;
-      z-index: 20;
+      z-index: 90;
     }
-    .hint {
-      text-align: center;
-      color: rgba(255,255,255,.82);
-      font-size: 13px;
-      margin-top: 12px;
+
+    @keyframes bobble {
+      0%, 100% { transform: rotate(-4deg) translateY(0); }
+      50% { transform: rotate(4deg) translateY(-10px); }
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 0.65; transform: scale(1); }
+      50% { opacity: 1; transform: scale(1.04); }
     }
   </style>
 </head>
 <body>
-  <canvas id="fx"></canvas>
 
-  <div class="wrap">
-    <div class="top-bar">
-      <button id="resetBtn" type="button">↺ เล่นซ้ำ</button>
-      <div class="pill-group">
-        <button id="modeElder" class="active" type="button">ของผู้ใหญ่</button>
-        <button id="modeFriend" type="button">ของเพื่อน</button>
-      </div>
-      <div class="pill-group">
-        <button id="btnTh" class="active" type="button">ไทย</button>
-        <button id="btnEn" type="button">EN</button>
-      </div>
-    </div>
-
-    <div id="stage" class="stage">
-      <div class="envelope-back"></div>
-
-      <div class="letter-sheet">
-        <div class="letter-inner">
-          <div>
-            <h2 id="letterHeading" class="letter-heading">ของผู้ใหญ่</h2>
-            <p id="letterBody" class="letter-body"></p>
-          </div>
-
-          <div class="letter-footer">
-            <p id="letterSign" class="letter-sign"></p>
-            <img src="me.png" alt="me" class="bobble-avatar" />
-          </div>
-        </div>
-      </div>
-
-      <div class="envelope-front"></div>
-      <div class="envelope-flap"></div>
-
-      <button id="sealBtn" class="seal-btn" type="button" aria-label="Open letter">
-        <img src="seal.png" alt="seal" />
-      </button>
-    </div>
-
-    <div id="hint" class="hint">กดที่ตราเพื่อเปิดจดหมาย</div>
+  <div class="lang-switch">
+    <button class="lang-btn active" onclick="setLang('th')">ไทย</button>
+    <button class="lang-btn" onclick="setLang('en')">EN</button>
   </div>
 
+  <div class="envelope-wrap" id="envelope" onclick="openCard()">
+    <div class="envelope-back"></div>
+    <div class="letter" id="letter">
+      <h1 id="title">สุขสันต์วันปีใหม่ 2570 ✨</h1>
+      <p id="body">ขอให้ปีใหม่นี้เป็นปีที่เต็มไปด้วยสุขภาพที่แข็งแรง มีความสุขในทุก ๆ วัน สมหวังในทุกสิ่งที่ตั้งใจ และพบเจอแต่เรื่องดี ๆ ตลอดทั้งปีนะครับ/ค่ะ</p>
+      <div class="sign" id="sign">จากน้องเปา</div>
+    </div>
+    <div class="envelope-front"></div>
+    <div class="envelope-flap"></div>
+    <img src="seal.png" alt="seal" class="seal">
+  </div>
+
+  <div class="hint" id="hint">แตะที่ตราประทับเพื่อเปิดการ์ด 💛</div>
+
+  <img src="me.png" alt="me" class="me-sticker">
+  <img src="popper.png" alt="popper" class="popper" id="popper">
+  <canvas id="confetti"></canvas>
+
   <script>
-    const uiText = {
-      th: { hint: 'กดที่ตราเพื่อเปิดจดหมาย', reset: '↺ เล่นซ้ำ', friend: 'ของเพื่อน', elder: 'ของผู้ใหญ่' },
-      en: { hint: 'Tap the seal to open', reset: '↺ Replay', friend: 'ของเพื่อน', elder: 'Elders' }
-    };
-
-    const messages = {
-      elder: {
-        th: {
-          heading: 'ของผู้ใหญ่',
-          body: 'สุขสันต์ปีใหม่นะคะ ตั้งในทำลิ้งนี้มากกก ขอให้สุขภาพแข็งแรง ทำอะไรก็ประสบความสำเร็จมีความสุขมากๆนะคะ',
-          sign: 'จาก น้องเปา'
-        },
-        en: {
-          heading: 'Elders',
-          body: 'Happy New Year! Wishing you great health, success in everything you do, and lots of happiness all year long.',
-          sign: 'From Pao'
-        }
+    const texts = {
+      th: {
+        title: "สุขสันต์วันปีใหม่ 2570 ✨",
+        body: "ขอให้ปีใหม่นี้เป็นปีที่เต็มไปด้วยสุขภาพที่แข็งแรง มีความสุขในทุก ๆ วัน สมหวังในทุกสิ่งที่ตั้งใจ และพบเจอแต่เรื่องดี ๆ ตลอดทั้งปีนะครับ/ค่ะ",
+        sign: "จากน้องเปา",
+        hint: "แตะที่ตราประทับเพื่อเปิดการ์ด 💛"
       },
-      friend: {
-        th: {
-          heading: 'ของเพื่อน',
-          body: 'ฮัลโหลซุมBro ฮักหลายบักห่า หยอกเสี่ยรักพวกเทอมากนะปีใหม่แล้วขอให้มีความสุขหลายหลาย อะไรที่อยากทำก็ขอให้ราบรื่นเขียนถูกมั้ยวะช่างมัน Newเยียร์ นิวMe อะเด๊ะแม่นยุติ แต่เค้าเชื่อว่าเองทำได้เพื่อนเสี่ยเก่งที่สุด ดีสุด อย่าให้ใครมาแต่งกุยังเฮ็ดบ่ได้คนอื่นก็แต่งได้ ห้วยเพื่อนกุ รักมากซังมากแต่รักกากกว่า อิ อิ ท้ายที่สุดนี้เป็นคนดีและเป็นเพื่อนกันไปนานๆ เลยเด้อ',
-          sign: 'จาก เสี่ยเปาสกิ๋วดิ๋ว'
-        }
+      en: {
+        title: "Happy New Year 2027 ✨",
+        body: "Wishing you good health, endless happiness, and success in everything you do throughout the coming year.",
+        sign: "From Nong Pao",
+        hint: "Tap the seal to open the card 💛"
       }
     };
 
-    const stage = document.getElementById('stage');
-    const sealBtn = document.getElementById('sealBtn');
-    const resetBtn = document.getElementById('resetBtn');
-    const modeFriend = document.getElementById('modeFriend');
-    const modeElder = document.getElementById('modeElder');
-    const btnTh = document.getElementById('btnTh');
-    const btnEn = document.getElementById('btnEn');
-    const hintEl = document.getElementById('hint');
-    const letterHeading = document.getElementById('letterHeading');
-    const letterBody = document.getElementById('letterBody');
-    const letterSign = document.getElementById('letterSign');
-
-    let currentLang = 'th';
-    let currentMode = 'elder';
-
-    function renderView() {
-      btnTh.classList.toggle('active', currentLang === 'th');
-      btnEn.classList.toggle('active', currentLang === 'en');
-      modeFriend.classList.toggle('active', currentMode === 'friend');
-      modeElder.classList.toggle('active', currentMode === 'elder');
-
-      resetBtn.textContent = uiText[currentLang].reset;
-      modeFriend.textContent = uiText.th.friend;
-      modeElder.textContent = uiText[currentLang].elder;
-
-      // โหมดเพื่อนคงภาษาไทยไว้เสมอ โหมดผู้ใหญ่สลับ ไทย / EN
-      const langForMode = currentMode === 'elder' ? currentLang : 'th';
-      const msg = messages[currentMode][langForMode];
-      letterHeading.textContent = msg.heading;
-      letterBody.textContent = msg.body;
-      letterSign.textContent = msg.sign;
-
-      if (!stage.classList.contains('open')) {
-        hintEl.textContent = uiText[currentLang].hint;
-      }
+    function setLang(lang) {
+      document.querySelectorAll('.lang-btn').forEach(btn => btn.classList.remove('active'));
+      event.target.classList.add('active');
+      document.getElementById('title').textContent = texts[lang].title;
+      document.getElementById('body').textContent = texts[lang].body;
+      document.getElementById('sign').textContent = texts[lang].sign;
+      document.getElementById('hint').textContent = texts[lang].hint;
     }
 
-    btnTh.onclick = () => { currentLang = 'th'; renderView(); };
-    btnEn.onclick = () => { currentLang = 'en'; renderView(); };
-    modeFriend.onclick = () => { currentMode = 'friend'; renderView(); };
-    modeElder.onclick = () => { currentMode = 'elder'; renderView(); };
-    renderView();
+    let isOpen = false;
+    function openCard() {
+      if (isOpen) return;
+      isOpen = true;
+      document.getElementById('envelope').classList.add('open');
+      document.getElementById('popper').classList.add('show');
+      launchConfetti();
+    }
 
-    // พลุกระดาษจาก popper.png + เศษคอนเฟตติ
-    const canvas = document.getElementById('fx');
+    const canvas = document.getElementById('confetti');
     const ctx = canvas.getContext('2d');
-    const popperImg = new Image();
-    popperImg.src = 'popper.png';
-
-    let poppers = [];
-    let confetti = [];
-
-    function resize() { canvas.width = innerWidth; canvas.height = innerHeight; }
-    addEventListener('resize', resize);
+    let pieces = [];
+    function resize() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+    window.addEventListener('resize', resize);
     resize();
 
-    function spawnPartyPopper(x, y, angleDeg) {
-      const rad = (angleDeg * Math.PI) / 180;
-      poppers.push({
-        x, y,
-        vx: Math.cos(rad) * 3.2,
-        vy: Math.sin(rad) * 3.2,
-        angle: rad + Math.PI / 2,
-        scale: 0.45,
-        life: 52,
-        maxLife: 52
-      });
-
-      const colors = ['#f7a8c4', '#ffe07d', '#a8e6cf', '#c3b1e1', '#fff5b8'];
-      for (let i = 0; i < 36; i++) {
-        const spread = rad + (Math.random() - 0.5) * 1.15;
-        const speed = 3.5 + Math.random() * 6.2;
-        confetti.push({
-          x: x + Math.cos(rad) * 24,
-          y: y + Math.sin(rad) * 24,
-          vx: Math.cos(spread) * speed,
-          vy: Math.sin(spread) * speed,
-          size: 5 + Math.random() * 6,
-          rot: Math.random() * Math.PI * 2,
-          vRot: (Math.random() - 0.5) * 0.25,
-          wobble: Math.random() * Math.PI * 2,
-          color: colors[i % colors.length],
-          life: 65 + Math.random() * 25,
-          ribbon: i % 4 === 0
+    function launchConfetti() {
+      const colors = ['#f5c84c', '#ffe680', '#fff5cc', '#ff9f43', '#ff6b6b', '#54a0ff'];
+      for (let i = 0; i < 120; i++) {
+        pieces.push({
+          x: canvas.width / 2,
+          y: canvas.height / 2,
+          r: Math.random() * 6 + 3,
+          dx: (Math.random() - 0.5) * 14,
+          dy: (Math.random() - 0.8) * 14,
+          color: colors[Math.floor(Math.random() * colors.length)],
+          tilt: Math.random() * 10,
+          tiltSpeed: Math.random() * 0.2 + 0.05
         });
       }
+      requestAnimationFrame(updateConfetti);
     }
 
-    (function draw() {
+    function updateConfetti() {
       ctx.clearRect(0, 0, canvas.width, canvas.height);
-
-      poppers = poppers.filter(p => p.life > 0);
-      for (const p of poppers) {
-        p.life--;
-        p.x += p.vx;
-        p.y += p.vy;
-        p.vx *= 0.9;
-        p.vy = p.vy * 0.9 + 0.14;
-        p.scale += (1 - p.scale) * 0.18;
-
-        const t = p.life / p.maxLife;
+      pieces.forEach((p, idx) => {
+        p.x += p.dx;
+        p.y += p.dy;
+        p.dy += 0.22;
+        p.tilt += p.tiltSpeed;
+        ctx.fillStyle = p.color;
         ctx.save();
         ctx.translate(p.x, p.y);
-        ctx.rotate(p.angle);
-        ctx.scale(p.scale, p.scale);
-        ctx.globalAlpha = Math.min(1, t * 1.6);
-        if (popperImg.complete && popperImg.naturalWidth > 0) {
-          ctx.drawImage(popperImg, -58, -120, 145, 155);
-        }
+        ctx.rotate(p.tilt);
+        ctx.fillRect(-p.r / 2, -p.r / 2, p.r, p.r * 1.4);
         ctx.restore();
-      }
-
-      confetti = confetti.filter(c => c.life > 0);
-      for (const c of confetti) {
-        c.life--;
-        c.wobble += 0.18;
-        c.x += c.vx + Math.sin(c.wobble) * 0.8;
-        c.y += c.vy;
-        c.vx *= 0.985;
-        c.vy = c.vy * 0.985 + 0.16;
-        c.rot += c.vRot;
-
-        ctx.save();
-        ctx.translate(c.x, c.y);
-        ctx.rotate(c.rot);
-        ctx.globalAlpha = Math.min(1, c.life / 25);
-        ctx.fillStyle = c.color;
-        if (c.ribbon) {
-          ctx.fillRect(-c.size * 0.9, -c.size * 0.25, c.size * 1.8, c.size * 0.5);
-        } else {
-          ctx.beginPath();
-          ctx.arc(0, 0, c.size * 0.45, 0, Math.PI * 2);
-          ctx.fill();
-        }
-        ctx.restore();
-      }
-
-      requestAnimationFrame(draw);
-    })();
-
-    let fxTimer;
-    function openCard() {
-      if (stage.classList.contains('open')) return;
-      stage.classList.add('open');
-      hintEl.textContent = '';
-      fxTimer = setTimeout(() => {
-        spawnPartyPopper(innerWidth * 0.16, innerHeight * 0.76, -58);
-        spawnPartyPopper(innerWidth * 0.84, innerHeight * 0.76, -122);
-        setTimeout(() => {
-          spawnPartyPopper(innerWidth * 0.5, innerHeight * 0.42, -90);
-        }, 320);
-      }, 950);
+        if (p.y > canvas.height + 20) pieces.splice(idx, 1);
+      });
+      if (pieces.length > 0) requestAnimationFrame(updateConfetti);
     }
-    sealBtn.onclick = openCard;
-    stage.onclick = openCard;
-
-    resetBtn.onclick = () => {
-      clearTimeout(fxTimer);
-      stage.classList.remove('open');
-      hintEl.textContent = uiText[currentLang].hint;
-    };
   </script>
 </body>
 </html>
