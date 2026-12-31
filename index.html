@@ -29,7 +29,7 @@
       z-index: 100;
       display: flex;
       gap: 6px;
-      background: rgba(255, 255, 255, 0.9);
+      background: rgba(255, 255, 255, 0.92);
       padding: 5px;
       border-radius: 999px;
       box-shadow: 0 4px 12px rgba(180, 140, 40, 0.15);
@@ -60,6 +60,8 @@
       perspective: 1000px;
       margin-top: 30px;
       transition: margin-top 0.5s ease;
+      touch-action: manipulation;
+      z-index: 20;
     }
     .envelope-wrap.open {
       margin-top: 150px;
@@ -74,6 +76,7 @@
       border-radius: 14px;
       box-shadow: 0 18px 40px rgba(160, 120, 20, 0.18);
       z-index: 1;
+      pointer-events: none;
     }
 
     .letter {
@@ -98,7 +101,7 @@
     .envelope-wrap.open .letter {
       transform: translateY(-150px) scale(1.03);
       height: 365px;
-      z-index: 10;
+      z-index: 30;
     }
 
     .letter h1 {
@@ -202,6 +205,7 @@
       max-height: 96px;
       object-fit: contain;
       z-index: 6;
+      pointer-events: none;
       filter: drop-shadow(0 6px 10px rgba(120, 90, 20, 0.28));
       transition: transform 0.3s, opacity 0.3s;
     }
@@ -210,7 +214,6 @@
     }
     .envelope-wrap.open .seal {
       opacity: 0;
-      pointer-events: none;
       transform: translate(-50%, -50%) scale(0.5);
     }
 
@@ -220,6 +223,7 @@
       color: #9e7b1c;
       font-weight: 600;
       animation: pulse 1.8s infinite;
+      cursor: pointer;
     }
 
     .back-btn {
@@ -261,11 +265,11 @@
 <body>
 
   <div class="lang-switch">
-    <button class="lang-btn active" onclick="setLang('th', this)">ไทย</button>
-    <button class="lang-btn" onclick="setLang('en', this)">EN</button>
+    <button id="btnTh" type="button" class="lang-btn active" onclick="setLang('th', this)">ไทย</button>
+    <button id="btnEn" type="button" class="lang-btn" onclick="setLang('en', this)">EN</button>
   </div>
 
-  <div class="envelope-wrap" id="envelope" onclick="openCard()">
+  <div class="envelope-wrap" id="envelope" role="button" tabindex="0" aria-label="เปิดการ์ด">
     <div class="envelope-back"></div>
     <div class="letter" id="letter">
       <h1 id="title">สุขสันต์วันปีใหม่ 2570 ✨</h1>
@@ -282,11 +286,13 @@
   </div>
 
   <div class="hint" id="hint">แตะที่ตราประทับเพื่อเปิดการ์ด 💛</div>
-  <button class="back-btn" id="backBtn" onclick="closeCard(event)">↩ ย้อนกลับ / ปิดซอง</button>
+  <button id="backBtn" type="button" class="back-btn">↩ ย้อนกลับ / ปิดซอง</button>
   <canvas id="confetti"></canvas>
 
   <script>
     let currentLang = 'th';
+    let isOpen = false;
+
     const texts = {
       th: {
         title: "สุขสันต์วันปีใหม่ 2570 ✨",
@@ -315,19 +321,82 @@
       document.getElementById('backBtn').textContent = texts[lang].back;
     }
 
-    let isOpen = false;
     function openCard() {
       if (isOpen) return;
       isOpen = true;
-      document.getElementById('envelope').classList.add('open');
+      const envelope = document.getElementById('envelope');
+      envelope.classList.add('open');
+      envelope.style.cursor = 'default';
       document.getElementById('hint').style.display = 'none';
       document.getElementById('backBtn').classList.add('show');
       launchConfetti();
     }
 
     function closeCard(e) {
-      e.stopPropagation();
+      if (e) e.stopPropagation();
       isOpen = false;
-      document.getElementById('envelope').classList.remove('open');
+      const envelope = document.getElementById('envelope');
+      envelope.classList.remove('open');
+      envelope.style.cursor = 'pointer';
       document.getElementById('backBtn').classList.remove('show');
       document.getElementById('hint').style.display = 'block';
+    }
+
+    const envelopeEl = document.getElementById('envelope');
+    envelopeEl.addEventListener('click', openCard);
+    envelopeEl.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        openCard();
+      }
+    });
+    document.getElementById('hint').addEventListener('click', openCard);
+    document.getElementById('backBtn').addEventListener('click', closeCard);
+
+    const canvas = document.getElementById('confetti');
+    const ctx = canvas.getContext('2d');
+    let pieces = [];
+    function resize() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+    window.addEventListener('resize', resize);
+    resize();
+
+    function launchConfetti() {
+      const colors = ['#f5c84c', '#ffe680', '#fff5cc', '#ff9f43', '#ff6b6b', '#54a0ff'];
+      for (let i = 0; i < 120; i++) {
+        pieces.push({
+          x: canvas.width / 2,
+          y: canvas.height / 2,
+          r: Math.random() * 6 + 3,
+          dx: (Math.random() - 0.5) * 14,
+          dy: (Math.random() - 0.8) * 14,
+          color: colors[Math.floor(Math.random() * colors.length)],
+          tilt: Math.random() * 10,
+          tiltSpeed: Math.random() * 0.2 + 0.05
+        });
+      }
+      requestAnimationFrame(updateConfetti);
+    }
+
+    function updateConfetti() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      pieces.forEach((p, idx) => {
+        p.x += p.dx;
+        p.y += p.dy;
+        p.dy += 0.22;
+        p.tilt += p.tiltSpeed;
+        ctx.fillStyle = p.color;
+        ctx.save();
+        ctx.translate(p.x, p.y);
+        ctx.rotate(p.tilt);
+        ctx.fillRect(-p.r / 2, -p.r / 2, p.r, p.r * 1.4);
+        ctx.restore();
+        if (p.y > canvas.height + 20) pieces.splice(idx, 1);
+      });
+      if (pieces.length > 0) requestAnimationFrame(updateConfetti);
+    }
+  </script>
+</body>
+</html>
