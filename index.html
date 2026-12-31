@@ -18,21 +18,21 @@
       justify-content: center;
       background: linear-gradient(135deg, #fffdf5 0%, #fff4cc 100%);
       font-family: 'Noto Sans Thai', 'Mali', sans-serif;
-      overflow-x: hidden;
       padding: 16px;
+      overflow-x: hidden;
     }
 
     .lang-switch {
       position: fixed;
-      top: 16px;
-      right: 16px;
-      z-index: 100;
+      top: 14px;
+      right: 14px;
+      z-index: 200;
       display: flex;
-      gap: 6px;
-      background: rgba(255, 255, 255, 0.92);
-      padding: 5px;
+      gap: 4px;
+      background: rgba(255, 255, 255, 0.94);
+      padding: 4px;
       border-radius: 999px;
-      box-shadow: 0 4px 12px rgba(180, 140, 40, 0.15);
+      box-shadow: 0 4px 12px rgba(180, 140, 40, 0.16);
     }
     .lang-btn {
       border: none;
@@ -40,318 +40,260 @@
       padding: 6px 14px;
       border-radius: 999px;
       font-family: inherit;
-      font-weight: 600;
+      font-weight: 700;
       font-size: 13px;
       color: #8a6d20;
       cursor: pointer;
-      transition: all 0.25s;
     }
     .lang-btn.active {
       background: #f5c84c;
       color: #4a3708;
-      box-shadow: 0 2px 6px rgba(200, 150, 20, 0.3);
     }
 
-    .envelope-wrap {
+    /* โหมดซองปิด */
+    .stage {
+      width: 100%;
+      max-width: 400px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .envelope-btn {
       position: relative;
-      width: min(92vw, 380px);
-      height: 250px;
+      width: min(92vw, 370px);
+      height: 240px;
+      padding: 0;
+      border: 2px solid #edd282;
+      border-radius: 16px;
+      background: #fff9e6;
+      box-shadow: 0 16px 36px rgba(160, 120, 20, 0.18);
       cursor: pointer;
-      perspective: 1000px;
-      margin-top: 30px;
-      transition: margin-top 0.5s ease;
+      overflow: hidden;
       touch-action: manipulation;
-      z-index: 20;
+      transition: transform 0.2s ease;
     }
-    .envelope-wrap.open {
-      margin-top: 150px;
-      cursor: default;
-    }
+    .envelope-btn:active { transform: scale(0.98); }
 
-    .envelope-back {
+    .env-pocket {
       position: absolute;
       inset: 0;
-      background: #fff9e6;
-      border: 2px solid #f0d78c;
-      border-radius: 14px;
-      box-shadow: 0 18px 40px rgba(160, 120, 20, 0.18);
-      z-index: 1;
+      background: linear-gradient(155deg, #ffffff 0%, #fff4cb 100%);
+      clip-path: polygon(0 0, 50% 56%, 100% 0, 100% 100%, 0 100%);
+      z-index: 2;
+    }
+    .env-flap {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 62%;
+      background: linear-gradient(180deg, #ffe896 0%, #fff8df 100%);
+      clip-path: polygon(0 0, 100% 0, 50% 100%);
+      z-index: 3;
+      border-bottom: 1px solid #edd282;
+    }
+    .seal {
+      position: absolute;
+      top: 56%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 98px;
+      height: auto;
+      max-height: 98px;
+      object-fit: contain;
+      z-index: 4;
+      filter: drop-shadow(0 6px 10px rgba(110, 80, 15, 0.28));
       pointer-events: none;
     }
 
-    .letter {
-      position: absolute;
-      left: 4%;
-      right: 4%;
-      bottom: 8px;
-      height: 92%;
-      background: #ffffff url('paper.png') center/cover no-repeat;
-      border-radius: 14px;
-      padding: 26px 20px 22px;
-      box-shadow: 0 10px 28px rgba(120, 90, 20, 0.18);
-      z-index: 2;
-      display: flex;
-      flex-direction: column;
-      justify-content: flex-start;
-      text-align: center;
-      transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
-      border: 1px solid #f5e6b3;
-      overflow: hidden;
-    }
-    .envelope-wrap.open .letter {
-      transform: translateY(-150px) scale(1.03);
-      height: 365px;
-      z-index: 30;
+    .open-cta {
+      border: none;
+      background: #f5c84c;
+      color: #4a3708;
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 15px;
+      padding: 10px 24px;
+      border-radius: 999px;
+      cursor: pointer;
+      box-shadow: 0 6px 16px rgba(190, 145, 25, 0.25);
     }
 
-    .letter h1 {
+    /* โหมดแผ่นจดหมายเปิดแล้ว */
+    .letter-card {
+      display: none;
+      width: min(94vw, 410px);
+      background: #ffffff url('paper.png') center/cover no-repeat;
+      border: 2px solid #edd282;
+      border-radius: 18px;
+      padding: 26px 20px 18px;
+      box-shadow: 0 18px 42px rgba(130, 95, 15, 0.22);
+      text-align: center;
+      animation: popIn 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .letter-card.show { display: block; }
+
+    .letter-card h1 {
       margin: 0 0 10px;
-      font-size: 22px;
-      color: #a67c00;
+      font-size: 23px;
+      color: #9e7400;
       font-family: 'Mali', 'Noto Sans Thai', sans-serif;
     }
-    .letter p {
-      margin: 0 0 8px;
-      font-size: 14.5px;
-      line-height: 1.65;
-      color: #4a3f28;
+    .letter-card p {
+      margin: 0 0 10px;
+      font-size: 15px;
+      line-height: 1.7;
+      color: #473c24;
     }
-    .letter .sign {
+    .sign {
       margin-top: 6px;
+      font-size: 17px;
       font-weight: 700;
-      font-size: 16px;
-      color: #b58900;
+      color: #b08400;
     }
 
-    .letter-stickers {
-      position: relative;
-      margin-top: auto;
+    /* me.png และ popper.png อยู่ข้างในแผ่นจดหมาย */
+    .letter-media {
+      margin-top: 14px;
+      padding: 10px 12px 4px;
+      border-radius: 14px;
+      background: rgba(255, 250, 232, 0.72);
       display: flex;
       align-items: flex-end;
       justify-content: space-between;
-      padding-top: 8px;
-      min-height: 120px;
+      gap: 8px;
     }
-    .me-in-letter {
-      width: 132px;
+    .me-img {
+      width: 148px;
       height: auto;
       object-fit: contain;
       transform-origin: bottom center;
       filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.16));
       animation: bobble 1.6s ease-in-out infinite;
     }
-    .popper-in-letter {
-      width: 84px;
+    .popper-img {
+      width: 92px;
       height: auto;
       object-fit: contain;
-      opacity: 0;
-      transform: scale(0.5) rotate(-18deg);
-      transition: all 0.55s cubic-bezier(0.34, 1.56, 0.64, 1);
-      filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.14));
-    }
-    .envelope-wrap.open .popper-in-letter {
-      opacity: 1;
-      transform: scale(1) rotate(0deg);
-    }
-
-    .envelope-front {
-      position: absolute;
-      inset: 0;
-      z-index: 3;
-      pointer-events: none;
-      border-radius: 14px;
-      overflow: hidden;
-    }
-    .envelope-front::before {
-      content: '';
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(155deg, #ffffff 0%, #fff6d1 100%);
-      clip-path: polygon(0 0, 50% 54%, 100% 0, 100% 100%, 0 100%);
-      border-top: 2px solid #f2da8d;
-    }
-
-    .envelope-flap {
-      position: absolute;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      z-index: 4;
-      transform-origin: top center;
-      transition: transform 0.6s ease;
-      pointer-events: none;
-    }
-    .envelope-flap::before {
-      content: '';
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(180deg, #ffea9f 0%, #fff8df 100%);
-      clip-path: polygon(0 0, 100% 0, 50% 56%);
-      filter: drop-shadow(0 4px 6px rgba(160, 120, 20, 0.12));
-    }
-    .envelope-wrap.open .envelope-flap {
-      transform: rotateX(180deg);
-      z-index: 0;
-    }
-
-    .seal {
-      position: absolute;
-      top: 52%;
-      left: 50%;
-      transform: translate(-50%, -50%);
-      width: 96px;
-      height: auto;
-      max-height: 96px;
-      object-fit: contain;
-      z-index: 6;
-      pointer-events: none;
-      filter: drop-shadow(0 6px 10px rgba(120, 90, 20, 0.28));
-      transition: transform 0.3s, opacity 0.3s;
-    }
-    .envelope-wrap:hover .seal {
-      transform: translate(-50%, -50%) scale(1.06);
-    }
-    .envelope-wrap.open .seal {
-      opacity: 0;
-      transform: translate(-50%, -50%) scale(0.5);
-    }
-
-    .hint {
-      margin-top: 22px;
-      font-size: 14px;
-      color: #9e7b1c;
-      font-weight: 600;
-      animation: pulse 1.8s infinite;
-      cursor: pointer;
+      filter: drop-shadow(0 5px 8px rgba(0, 0, 0, 0.14));
+      animation: popShake 1.2s ease-out;
     }
 
     .back-btn {
-      display: none;
-      margin-top: 26px;
-      border: 1.5px solid #e6c45c;
-      background: #ffffff;
-      color: #8a6508;
+      margin-top: 16px;
+      border: 1.5px solid #e3c158;
+      background: #fffdf5;
+      color: #7d5b06;
       font-family: inherit;
       font-weight: 700;
       font-size: 14px;
       padding: 9px 22px;
       border-radius: 999px;
       cursor: pointer;
-      box-shadow: 0 4px 12px rgba(160, 120, 20, 0.15);
-      transition: transform 0.2s, background 0.2s;
-      z-index: 60;
     }
-    .back-btn:active { transform: scale(0.96); }
-    .back-btn.show { display: inline-flex; align-items: center; gap: 6px; }
 
     canvas#confetti {
       position: fixed;
       inset: 0;
       pointer-events: none;
-      z-index: 90;
+      z-index: 300;
     }
 
+    @keyframes popIn {
+      from { opacity: 0; transform: translateY(18px) scale(0.96); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
     @keyframes bobble {
       0%, 100% { transform: rotate(-4deg) translateY(0); }
-      50% { transform: rotate(4deg) translateY(-9px); }
+      50% { transform: rotate(4deg) translateY(-8px); }
     }
-    @keyframes pulse {
-      0%, 100% { opacity: 0.65; transform: scale(1); }
-      50% { opacity: 1; transform: scale(1.04); }
+    @keyframes popShake {
+      0% { transform: scale(0.4) rotate(-20deg); opacity: 0; }
+      70% { transform: scale(1.1) rotate(6deg); opacity: 1; }
+      100% { transform: scale(1) rotate(0deg); opacity: 1; }
     }
   </style>
 </head>
 <body>
 
   <div class="lang-switch">
-    <button id="btnTh" type="button" class="lang-btn active" onclick="setLang('th', this)">ไทย</button>
-    <button id="btnEn" type="button" class="lang-btn" onclick="setLang('en', this)">EN</button>
+    <button id="btnTh" type="button" class="lang-btn active">ไทย</button>
+    <button id="btnEn" type="button" class="lang-btn">EN</button>
   </div>
 
-  <div class="envelope-wrap" id="envelope" role="button" tabindex="0" aria-label="เปิดการ์ด">
-    <div class="envelope-back"></div>
-    <div class="letter" id="letter">
-      <h1 id="title">สุขสันต์วันปีใหม่ 2570 ✨</h1>
-      <p id="body">ขอให้ปีใหม่นี้เป็นปีที่เต็มไปด้วยสุขภาพที่แข็งแรง มีความสุขในทุก ๆ วัน สมหวังในทุกสิ่งที่ตั้งใจ และพบเจอแต่เรื่องดี ๆ ตลอดทั้งปีค่ะ</p>
-      <div class="sign" id="sign">จากน้องเปา</div>
-      <div class="letter-stickers">
-        <img src="me.png" alt="me" class="me-in-letter">
-        <img src="popper.png" alt="popper" class="popper-in-letter">
-      </div>
+  <div class="stage" id="envelopeStage">
+    <button id="envelopeBtn" type="button" class="envelope-btn" aria-label="เปิดซองจดหมาย">
+      <div class="env-flap"></div>
+      <div class="env-pocket"></div>
+      <img src="seal.png" alt="seal" class="seal">
+    </button>
+    <button id="openCta" type="button" class="open-cta">แตะเพื่อเปิดการ์ด 💛</button>
+  </div>
+
+  <div class="letter-card" id="letterCard">
+    <h1 id="title">สุขสันต์วันปีใหม่ 2570 ✨</h1>
+    <p id="body">ขอให้ปีใหม่นี้เป็นปีที่เต็มไปด้วยสุขภาพที่แข็งแรง มีความสุขในทุก ๆ วัน สมหวังในทุกสิ่งที่ตั้งใจ และพบเจอแต่เรื่องดี ๆ ตลอดทั้งปีค่ะ</p>
+    <div class="sign" id="sign">จากน้องเปา</div>
+    <div class="letter-media">
+      <img src="me.png" alt="me" class="me-img">
+      <img src="popper.png" alt="popper" class="popper-img">
     </div>
-    <div class="envelope-front"></div>
-    <div class="envelope-flap"></div>
-    <img src="seal.png" alt="seal" class="seal">
+    <button id="backBtn" type="button" class="back-btn">↩ ย้อนกลับ / ปิดซอง</button>
   </div>
 
-  <div class="hint" id="hint">แตะที่ตราประทับเพื่อเปิดการ์ด 💛</div>
-  <button id="backBtn" type="button" class="back-btn">↩ ย้อนกลับ / ปิดซอง</button>
   <canvas id="confetti"></canvas>
 
   <script>
-    let currentLang = 'th';
-    let isOpen = false;
-
     const texts = {
       th: {
         title: "สุขสันต์วันปีใหม่ 2570 ✨",
         body: "ขอให้ปีใหม่นี้เป็นปีที่เต็มไปด้วยสุขภาพที่แข็งแรง มีความสุขในทุก ๆ วัน สมหวังในทุกสิ่งที่ตั้งใจ และพบเจอแต่เรื่องดี ๆ ตลอดทั้งปีค่ะ",
         sign: "จากน้องเปา",
-        hint: "แตะที่ตราประทับเพื่อเปิดการ์ด 💛",
+        cta: "แตะเพื่อเปิดการ์ด 💛",
         back: "↩ ย้อนกลับ / ปิดซอง"
       },
       en: {
         title: "Happy New Year 2027 ✨",
         body: "Wishing you good health, endless happiness, and success in everything you do throughout the coming year.",
         sign: "From Nong Pao",
-        hint: "Tap the seal to open the card 💛",
+        cta: "Tap to open 💛",
         back: "↩ Back / Close"
       }
     };
 
-    function setLang(lang, el) {
-      currentLang = lang;
-      document.querySelectorAll('.lang-btn').forEach(btn => btn.classList.remove('active'));
-      if (el) el.classList.add('active');
+    const envelopeStage = document.getElementById('envelopeStage');
+    const letterCard = document.getElementById('letterCard');
+    const btnTh = document.getElementById('btnTh');
+    const btnEn = document.getElementById('btnEn');
+
+    function setLang(lang) {
+      btnTh.classList.toggle('active', lang === 'th');
+      btnEn.classList.toggle('active', lang === 'en');
       document.getElementById('title').textContent = texts[lang].title;
       document.getElementById('body').textContent = texts[lang].body;
       document.getElementById('sign').textContent = texts[lang].sign;
-      document.getElementById('hint').textContent = texts[lang].hint;
+      document.getElementById('openCta').textContent = texts[lang].cta;
       document.getElementById('backBtn').textContent = texts[lang].back;
     }
 
     function openCard() {
-      if (isOpen) return;
-      isOpen = true;
-      const envelope = document.getElementById('envelope');
-      envelope.classList.add('open');
-      envelope.style.cursor = 'default';
-      document.getElementById('hint').style.display = 'none';
-      document.getElementById('backBtn').classList.add('show');
+      envelopeStage.style.display = 'none';
+      letterCard.classList.add('show');
       launchConfetti();
     }
 
-    function closeCard(e) {
-      if (e) e.stopPropagation();
-      isOpen = false;
-      const envelope = document.getElementById('envelope');
-      envelope.classList.remove('open');
-      envelope.style.cursor = 'pointer';
-      document.getElementById('backBtn').classList.remove('show');
-      document.getElementById('hint').style.display = 'block';
+    function closeCard() {
+      letterCard.classList.remove('show');
+      envelopeStage.style.display = 'flex';
     }
 
-    const envelopeEl = document.getElementById('envelope');
-    envelopeEl.addEventListener('click', openCard);
-    envelopeEl.addEventListener('keydown', (e) => {
-      if (e.key === 'Enter' || e.key === ' ') {
-        e.preventDefault();
-        openCard();
-      }
-    });
-    document.getElementById('hint').addEventListener('click', openCard);
+    document.getElementById('envelopeBtn').addEventListener('click', openCard);
+    document.getElementById('openCta').addEventListener('click', openCard);
     document.getElementById('backBtn').addEventListener('click', closeCard);
+    btnTh.addEventListener('click', () => setLang('th'));
+    btnEn.addEventListener('click', () => setLang('en'));
 
     const canvas = document.getElementById('confetti');
     const ctx = canvas.getContext('2d');
@@ -368,7 +310,7 @@
       for (let i = 0; i < 120; i++) {
         pieces.push({
           x: canvas.width / 2,
-          y: canvas.height / 2,
+          y: canvas.height * 0.4,
           r: Math.random() * 6 + 3,
           dx: (Math.random() - 0.5) * 14,
           dy: (Math.random() - 0.8) * 14,
