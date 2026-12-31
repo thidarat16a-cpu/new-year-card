@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy New Year</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Gloria+Hallelujah&family=Itim&display=swap" rel="stylesheet" />
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      background: #1b171c;
+      font-family: 'Itim', 'Gloria Hallelujah', system-ui, -apple-system, sans-serif;
+      overflow-x: hidden;
+    }
+
+    .wrap {
+      width: min(94vw, 440px);
+      position: relative;
+      z-index: 10;
+    }
+
+    .top-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .pill-group {
+      display: flex;
+      gap: 6px;
+    }
+    .top-bar button {
+      border: 1px solid rgba(255,255,255,.3);
+      background: rgba(255,255,255,.12);
+      color: #fff;
+      padding: 6px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-size: 12.5px;
+      font-family: inherit;
+    }
+    .top-bar button.active {
+      background: #f2c14e;
+      color: #201814;
+      border-color: #f2c14e;
+      font-weight: 700;
+    }
+
+    .stage {
+      position: relative;
+      width: 100%;
+      height: 425px;
+      cursor: pointer;
+      perspective: 900px;
+    }
+
+    .envelope-back {
+      position: absolute;
+      inset: 115px 0 0;
+      background: #8f1d24;
+      border-radius: 14px;
+      box-shadow: 0 18px 40px rgba(0,0,0,.45);
+    }
+
+    /* แผ่นจดหมายแผ่นเดียว ใช้ทั้งตอนเด้งขึ้นและตอนเลื่อนลงมาทับซอง */
+    .letter-sheet {
+      position: absolute;
+      left: 2%;
+      right: 2%;
+      bottom: 14px;
+      min-height: 305px;
+      border-radius: 14px;
+      background: url('paper.png') center / 100% 100% no-repeat, #f6d33b;
+      box-shadow: 0 12px 28px rgba(0,0,0,.28);
+      font-family: 'Gloria Hallelujah', 'Itim', cursive, sans-serif;
+      transform: translateY(45px);
+      opacity: 0;
+      z-index: 2;
+    }
+    .stage.open .letter-sheet {
+      opacity: 1;
+      animation: slowPopAndSettle 3.9s cubic-bezier(.22,1,.36,1) forwards;
+    }
+    @keyframes slowPopAndSettle {
+      0% {
+        transform: translateY(45px);
+        z-index: 2;
+      }
+      45% {
+        transform: translateY(-145px);
+        z-index: 2;
+      }
+      62% {
+        transform: translateY(-145px);
+        z-index: 6;
+      }
+      100% {
+        transform: translateY(14px);
+        z-index: 6;
+      }
+    }
+
+    .letter-inner {
+      min-height: 305px;
+      padding: 34px 32px 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+      position: relative;
+    }
+
+    .letter-heading {
+      margin: 0 0 6px;
+      font-size: 16px;
+      font-weight: 700;
+      color: #2b2b2b;
+      border-bottom: 2px wavy #444;
+      padding-bottom: 4px;
+      display: inline-block;
+    }
+
+    .letter-body {
+      margin: 0;
+      font-size: 13px;
+      line-height: 1.55;
+      color: #222;
+      white-space: pre-line;
+    }
+
+    .letter-footer {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 8px;
+    }
+
+    .letter-sign {
+      margin: 0;
+      font-size: 13px;
+      font-weight: 700;
+      color: #222;
+    }
+
+    /* รูปตัวเองหัวเด้งไปมาน่ารัก ๆ */
+    .bobble-avatar {
+      width: 74px;
+      height: 74px;
+      object-fit: contain;
+      flex: 0 0 auto;
+      transform-origin: 50% 85%;
+      animation: cuteHeadBob 1.45s ease-in-out infinite;
+      filter: drop-shadow(0 6px 10px rgba(0,0,0,.18));
+    }
+
+    @keyframes cuteHeadBob {
+      0%, 100% {
+        transform: translateY(0) rotate(-6deg) scale(1, 1);
+      }
+      25% {
+        transform: translateY(-9px) rotate(7deg) scale(0.98, 1.04);
+      }
+      50% {
+        transform: translateY(2px) rotate(-4deg) scale(1.04, 0.96);
+      }
+      75% {
+        transform: translateY(-8px) rotate(6deg) scale(0.99, 1.03);
+      }
+    }
+
+    .envelope-front {
+      position: absolute;
+      inset: 115px 0 0;
+      background: #f5efe3;
+      border-radius: 14px;
+      z-index: 3;
+      overflow: hidden;
+      transition: opacity 0.6s ease 0.55s;
+    }
+    .envelope-flap {
+      position: absolute;
+      top: 115px;
+      left: 0;
+      right: 0;
+      height: 140px;
+      background: #a6242c;
+      clip-path: polygon(0 0, 50% 100%, 100% 0);
+      transform-origin: top center;
+      transition: transform 1.05s cubic-bezier(.22,1,.36,1);
+      z-index: 4;
+    }
+    .stage.open .envelope-flap {
+      transform: rotateX(180deg);
+      z-index: 1;
+    }
+    .stage.open .envelope-front {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .seal-btn {
+      position: absolute;
+      left: 50%;
+      top: 205px;
+      transform: translate(-50%, -50%);
+      width: 96px;
+      height: 96px;
+      border-radius: 50%;
+      border: 4px solid #b52a32;
+      background: #fff;
+      padding: 0;
+      overflow: hidden;
+      cursor: pointer;
+      z-index: 6;
+      box-shadow: 0 8px 20px rgba(0,0,0,.28);
+      transition: transform 0.45s ease, opacity 0.45s ease;
+    }
+    .seal-btn img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .stage.open .seal-btn {
+      opacity: 0;
+      transform: translate(-50%, -50%) scale(0.5);
+      pointer-events: none;
+    }
+
+    canvas#fx {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 20;
+    }
+    .hint {
+      text-align: center;
+      color: rgba(255,255,255,.82);
+      font-size: 13px;
+      margin-top: 12px;
+    }
+  </style>
+</head>
+<body>
+  <canvas id="fx"></canvas>
+
+  <div class="wrap">
+    <div class="top-bar">
+      <button id="resetBtn" type="button">↺ เล่นซ้ำ</button>
+      <div class="pill-group">
+        <button id="modeElder" class="active" type="button">ของผู้ใหญ่</button>
+        <button id="modeFriend" type="button">ของเพื่อน</button>
+      </div>
+      <div class="pill-group">
+        <button id="btnTh" class="active" type="button">ไทย</button>
+        <button id="btnEn" type="button">EN</button>
+      </div>
+    </div>
+
+    <div id="stage" class="stage">
+      <div class="envelope-back"></div>
+
+      <div class="letter-sheet">
+        <div class="letter-inner">
+          <div>
+            <h2 id="letterHeading" class="letter-heading">ของผู้ใหญ่</h2>
+            <p id="letterBody" class="letter-body"></p>
+          </div>
+
+          <div class="letter-footer">
+            <p id="letterSign" class="letter-sign"></p>
+            <img src="me.png" alt="me" class="bobble-avatar" />
+          </div>
+        </div>
+      </div>
+
+      <div class="envelope-front"></div>
+      <div class="envelope-flap"></div>
+
+      <button id="sealBtn" class="seal-btn" type="button" aria-label="Open letter">
+        <img src="seal.png" alt="seal" />
+      </button>
+    </div>
+
+    <div id="hint" class="hint">กดที่ตราเพื่อเปิดจดหมาย</div>
+  </div>
+
+  <script>
+    const uiText = {
+      th: { hint: 'กดที่ตราเพื่อเปิดจดหมาย', reset: '↺ เล่นซ้ำ', friend: 'ของเพื่อน', elder: 'ของผู้ใหญ่' },
+      en: { hint: 'Tap the seal to open', reset: '↺ Replay', friend: 'ของเพื่อน', elder: 'Elders' }
+    };
+
+    const messages = {
+      elder: {
+        th: {
+          heading: 'ของผู้ใหญ่',
+          body: 'สุขสันต์ปีใหม่นะคะ ตั้งในทำลิ้งนี้มากกก ขอให้สุขภาพแข็งแรง ทำอะไรก็ประสบความสำเร็จมีความสุขมากๆนะคะ',
+          sign: 'จาก น้องเปา'
+        },
+        en: {
+          heading: 'Elders',
+          body: 'Happy New Year! Wishing you great health, success in everything you do, and lots of happiness all year long.',
+          sign: 'From Pao'
+        }
+      },
+      friend: {
+        th: {
+          heading: 'ของเพื่อน',
+          body: 'ฮัลโหลซุมBro ฮักหลายบักห่า หยอกเสี่ยรักพวกเทอมากนะปีใหม่แล้วขอให้มีความสุขหลายหลาย อะไรที่อยากทำก็ขอให้ราบรื่นเขียนถูกมั้ยวะช่างมัน Newเยียร์ นิวMe อะเด๊ะแม่นยุติ แต่เค้าเชื่อว่าเองทำได้เพื่อนเสี่ยเก่งที่สุด ดีสุด อย่าให้ใครมาแต่งกุยังเฮ็ดบ่ได้คนอื่นก็แต่งได้ ห้วยเพื่อนกุ รักมากซังมากแต่รักกากกว่า อิ อิ ท้ายที่สุดนี้เป็นคนดีและเป็นเพื่อนกันไปนานๆ เลยเด้อ',
+          sign: 'จาก เสี่ยเปาสกิ๋วดิ๋ว'
+        }
+      }
+    };
+
+    const stage = document.getElementById('stage');
+    const sealBtn = document.getElementById('sealBtn');
+    const resetBtn = document.getElementById('resetBtn');
+    const modeFriend = document.getElementById('modeFriend');
+    const modeElder = document.getElementById('modeElder');
+    const btnTh = document.getElementById('btnTh');
+    const btnEn = document.getElementById('btnEn');
+    const hintEl = document.getElementById('hint');
+    const letterHeading = document.getElementById('letterHeading');
+    const letterBody = document.getElementById('letterBody');
+    const letterSign = document.getElementById('letterSign');
+
+    let currentLang = 'th';
+    let currentMode = 'elder';
+
+    function renderView() {
+      btnTh.classList.toggle('active', currentLang === 'th');
+      btnEn.classList.toggle('active', currentLang === 'en');
+      modeFriend.classList.toggle('active', currentMode === 'friend');
+      modeElder.classList.toggle('active', currentMode === 'elder');
+
+      resetBtn.textContent = uiText[currentLang].reset;
+      modeFriend.textContent = uiText.th.friend;
+      modeElder.textContent = uiText[currentLang].elder;
+
+      // โหมดเพื่อนคงภาษาไทยไว้เสมอ โหมดผู้ใหญ่สลับ ไทย / EN
+      const langForMode = currentMode === 'elder' ? currentLang : 'th';
+      const msg = messages[currentMode][langForMode];
+      letterHeading.textContent = msg.heading;
+      letterBody.textContent = msg.body;
+      letterSign.textContent = msg.sign;
+
+      if (!stage.classList.contains('open')) {
+        hintEl.textContent = uiText[currentLang].hint;
+      }
+    }
+
+    btnTh.onclick = () => { currentLang = 'th'; renderView(); };
+    btnEn.onclick = () => { currentLang = 'en'; renderView(); };
+    modeFriend.onclick = () => { currentMode = 'friend'; renderView(); };
+    modeElder.onclick = () => { currentMode = 'elder'; renderView(); };
+    renderView();
+
+    // พลุกระดาษจาก popper.png + เศษคอนเฟตติ
+    const canvas = document.getElementById('fx');
+    const ctx = canvas.getContext('2d');
+    const popperImg = new Image();
+    popperImg.src = 'popper.png';
+
+    let poppers = [];
+    let confetti = [];
+
+    function resize() { canvas.width = innerWidth; canvas.height = innerHeight; }
+    addEventListener('resize', resize);
+    resize();
+
+    function spawnPartyPopper(x, y, angleDeg) {
+      const rad = (angleDeg * Math.PI) / 180;
+      poppers.push({
+        x, y,
+        vx: Math.cos(rad) * 3.2,
+        vy: Math.sin(rad) * 3.2,
+        angle: rad + Math.PI / 2,
+        scale: 0.45,
+        life: 52,
+        maxLife: 52
+      });
+
+      const colors = ['#f7a8c4', '#ffe07d', '#a8e6cf', '#c3b1e1', '#fff5b8'];
+      for (let i = 0; i < 36; i++) {
+        const spread = rad + (Math.random() - 0.5) * 1.15;
+        const speed = 3.5 + Math.random() * 6.2;
+        confetti.push({
+          x: x + Math.cos(rad) * 24,
+          y: y + Math.sin(rad) * 24,
+          vx: Math.cos(spread) * speed,
+          vy: Math.sin(spread) * speed,
+          size: 5 + Math.random() * 6,
+          rot: Math.random() * Math.PI * 2,
+          vRot: (Math.random() - 0.5) * 0.25,
+          wobble: Math.random() * Math.PI * 2,
+          color: colors[i % colors.length],
+          life: 65 + Math.random() * 25,
+          ribbon: i % 4 === 0
+        });
+      }
+    }
+
+    (function draw() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      poppers = poppers.filter(p => p.life > 0);
+      for (const p of poppers) {
+        p.life--;
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vx *= 0.9;
+        p.vy = p.vy * 0.9 + 0.14;
+        p.scale += (1 - p.scale) * 0.18;
+
+        const t = p.life / p.maxLife;
+        ctx.save();
+        ctx.translate(p.x, p.y);
+        ctx.rotate(p.angle);
+        ctx.scale(p.scale, p.scale);
+        ctx.globalAlpha = Math.min(1, t * 1.6);
+        if (popperImg.complete && popperImg.naturalWidth > 0) {
+          ctx.drawImage(popperImg, -58, -120, 145, 155);
+        }
+        ctx.restore();
+      }
+
+      confetti = confetti.filter(c => c.life > 0);
+      for (const c of confetti) {
+        c.life--;
+        c.wobble += 0.18;
+        c.x += c.vx + Math.sin(c.wobble) * 0.8;
+        c.y += c.vy;
+        c.vx *= 0.985;
+        c.vy = c.vy * 0.985 + 0.16;
+        c.rot += c.vRot;
+
+        ctx.save();
+        ctx.translate(c.x, c.y);
+        ctx.rotate(c.rot);
+        ctx.globalAlpha = Math.min(1, c.life / 25);
+        ctx.fillStyle = c.color;
+        if (c.ribbon) {
+          ctx.fillRect(-c.size * 0.9, -c.size * 0.25, c.size * 1.8, c.size * 0.5);
+        } else {
+          ctx.beginPath();
+          ctx.arc(0, 0, c.size * 0.45, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        ctx.restore();
+      }
+
+      requestAnimationFrame(draw);
+    })();
+
+    let fxTimer;
+    function openCard() {
+      if (stage.classList.contains('open')) return;
+      stage.classList.add('open');
+      hintEl.textContent = '';
+      fxTimer = setTimeout(() => {
+        spawnPartyPopper(innerWidth * 0.16, innerHeight * 0.76, -58);
+        spawnPartyPopper(innerWidth * 0.84, innerHeight * 0.76, -122);
+        setTimeout(() => {
+          spawnPartyPopper(innerWidth * 0.5, innerHeight * 0.42, -90);
+        }, 320);
+      }, 950);
+    }
+    sealBtn.onclick = openCard;
+    stage.onclick = openCard;
+
+    resetBtn.onclick = () => {
+      clearTimeout(fxTimer);
+      stage.classList.remove('open');
+      hintEl.textContent = uiText[currentLang].hint;
+    };
+  </script>
+</body>
+</html>
