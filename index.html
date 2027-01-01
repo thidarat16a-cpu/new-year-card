@@ -66,7 +66,7 @@
       z-index: 20;
     }
     .envelope-wrap.open {
-      margin-top: 195px;
+      margin-top: 165px;
       cursor: default;
     }
 
@@ -90,7 +90,7 @@
       background: #ffffff url('paper.png') center/cover no-repeat;
       border: 1px solid #f2e0a6;
       border-radius: 12px;
-      padding: 20px 18px;
+      padding: 24px 20px;
       box-shadow: 0 8px 24px rgba(120, 90, 20, 0.16);
       z-index: 2;
       display: flex;
@@ -101,29 +101,27 @@
       pointer-events: none;
     }
     .envelope-wrap.open .letter {
-      transform: translateY(-165px) scale(1.03);
-      height: 365px;
+      transform: translateY(-150px) scale(1.03);
+      height: 295px;
       z-index: 30;
       pointer-events: auto;
-      overflow-y: auto;
     }
 
     .letter h1 {
-      margin: 0 0 8px;
-      font-size: 20px;
+      margin: 0 0 10px;
+      font-size: 22px;
       color: #a67c00;
       font-weight: 700;
     }
     .letter p {
-      margin: 0 0 8px;
-      font-size: 13.5px;
-      line-height: 1.62;
+      margin: 0 0 10px;
+      font-size: 15px;
+      line-height: 1.7;
       color: #4a3f28;
-      white-space: pre-line;
     }
     .letter .sign {
-      margin-top: 6px;
-      font-size: 15px;
+      margin-top: 8px;
+      font-size: 16px;
       font-weight: 700;
       color: #b58900;
     }
@@ -169,6 +167,7 @@
       z-index: 0;
     }
 
+    /* ตรา seal.png ตามรูปร่างจริง ไม่เอาวงกลม */
     .seal {
       position: absolute;
       top: 52%;
@@ -217,6 +216,7 @@
     }
     .back-btn.show { display: inline-flex; align-items: center; gap: 6px; }
 
+    /* me.png และ popper.png อยู่ข้างนอกแผ่นจดหมาย มุมจอ */
     .me-corner {
       position: fixed;
       left: 12px;
@@ -274,8 +274,8 @@
       <div class="envelope-back"></div>
       <div class="letter" id="letter">
         <h1 id="title">สุขสันต์วันปีใหม่ 2570</h1>
-        <p id="body">ฮัลโหลซุมBro ฮักหลายบักห่า หยอกเสี่ยรักพวกเทอมากนะปีใหม่แล้วขอให้มีความสุขหลายหลาย อะไรที่อยากทำก็ขอให้ราบลื่นเขียนถูกมั้ยวะช่างมัน Newเยียร์ นิวMe อะเด้ะแม่นยุติ แต่เค้าาเชื่อว่าเองทำได้เพื่อนเสี่ยเก่งที่สุด ดีสุดอย่าให้ใครมาแต่งกุยังเฮ้ดบ่ได้คนอื่นก็แต่ง่ได้ห้วยเพื่อนกุุ รักมากซังมากแต่รักากกว่า อิ อิ ท้ายที่สุดนี้เป็นคนดีและเป็นเพื่อนกันไปนานๆเลยเด้อ</p>
-        <div class="sign" id="sign">จากเสี่ยเปากิ๋วดิ๋ว</div>
+        <p id="body">ขอให้ปีใหม่นี้เป็นปีที่เต็มไปด้วยสุขภาพที่แข็งแรง มีความสุขในทุก ๆ วัน สมหวังในทุกสิ่งที่ตั้งใจ และพบเจอแต่เรื่องดี ๆ ตลอดทั้งปีค่ะ</p>
+        <div class="sign" id="sign">จากน้องเปา</div>
       </div>
       <div class="envelope-front"></div>
       <div class="envelope-flap"></div>
@@ -295,15 +295,15 @@
     const texts = {
       th: {
         title: "สุขสันต์วันปีใหม่ 2570",
-        body: "ฮัลโหลซุมBro ฮักหลายบักห่า หยอกเสี่ยรักพวกเทอมากนะปีใหม่แล้วขอให้มีความสุขหลายหลาย อะไรที่อยากทำก็ขอให้ราบลื่นเขียนถูกมั้ยวะช่างมัน Newเยียร์ นิวMe อะเด้ะแม่นยุติ แต่เค้าาเชื่อว่าเองทำได้เพื่อนเสี่ยเก่งที่สุด ดีสุดอย่าให้ใครมาแต่งกุยังเฮ้ดบ่ได้คนอื่นก็แต่ง่ได้ห้วยเพื่อนกุุ รักมากซังมากแต่รักากกว่า อิ อิ ท้ายที่สุดนี้เป็นคนดีและเป็นเพื่อนกันไปนานๆเลยเด้อ",
-        sign: "จากเสี่ยเปากิ๋วดิ๋ว",
+        body: "ขอให้ปีใหม่นี้เป็นปีที่เต็มไปด้วยสุขภาพที่แข็งแรง มีความสุขในทุก ๆ วัน สมหวังในทุกสิ่งที่ตั้งใจ และพบเจอแต่เรื่องดี ๆ ตลอดทั้งปีค่ะ",
+        sign: "จากน้องเปา",
         hint: "แตะที่ตราประทับเพื่อเปิดการ์ด",
         back: "ย้อนกลับ / ปิดซอง"
       },
       en: {
         title: "Happy New Year 2027",
-        body: "ฮัลโหลซุมBro ฮักหลายบักห่า หยอกเสี่ยรักพวกเทอมากนะปีใหม่แล้วขอให้มีความสุขหลายหลาย อะไรที่อยากทำก็ขอให้ราบลื่นเขียนถูกมั้ยวะช่างมัน Newเยียร์ นิวMe อะเด้ะแม่นยุติ แต่เค้าาเชื่อว่าเองทำได้เพื่อนเสี่ยเก่งที่สุด ดีสุดอย่าให้ใครมาแต่งกุยังเฮ้ดบ่ได้คนอื่นก็แต่ง่ได้ห้วยเพื่อนกุุ รักมากซังมากแต่รักากกว่า อิ อิ ท้ายที่สุดนี้เป็นคนดีและเป็นเพื่อนกันไปนานๆเลยเด้อ",
-        sign: "จากเสี่ยเปากิ๋วดิ๋ว",
+        body: "Wishing you good health, endless happiness, and success in everything you do throughout the coming year.",
+        sign: "From Nong Pao",
         hint: "Tap the seal to open the card",
         back: "Back / Close"
       }
